@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: leetcode-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DB_CONNECT_STRING
+        sync: false
+      - key: JWT_KEY
+        generateValue: true
+      - key: REDIS_URL
+        sync: false
+      - key: JUDGE0_KEY
+        sync: false
+      - key: GEMINI_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+
+  - type: web
+    name: leetcode-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
