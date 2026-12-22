@@ -4,7 +4,7 @@
   "description": "Backend API for coding platform with Judge0 code execution, AI tutoring, and video editorials",
   "main": "src/index.js",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0 <25.0.0"
   },
   "scripts": {
     "start": "node src/index.js",
@@ -24,7 +24,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.14.0",
     "redis": "^5.0.0",
     "validator": "^13.15.0"
